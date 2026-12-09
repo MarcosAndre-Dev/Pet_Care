@@ -1,5 +1,5 @@
 import secrets
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 import bcrypt
 from fastapi import APIRouter, Depends, Header, HTTPException
@@ -83,7 +83,7 @@ def login(dados: Login):
     )
 
     token = secrets.token_hex(32)
-    expira_em = datetime.now() + timedelta(hours=2)
+    expira_em = datetime.now(timezone.utc) + timedelta(hours=2)
 
     cursor.execute(
         "INSERT INTO tokens (usuario_id, token, expira_em) VALUES (%s, %s, %s)",
